@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Sudoku · Classic Mind Game</title>
-<meta name="description" content="Oyunu bölen reklam yok, akıllı ipuçları, 5 zorluk seviyesi. App Store'da ücretsiz.">
+<meta name="description" content="Oyunu bölen reklam yok, akıllı ipuçları, 5 zorluk seviyesi. App Store ve Google Play'de ücretsiz.">
 <meta name="apple-itunes-app" content="app-id=6816493095">
 <meta property="og:title" content="Sudoku · Classic Mind Game">
 <meta property="og:description" content="Oyunu bölen reklam yok · Akıllı ipuçları · 5 zorluk">
@@ -18,6 +18,7 @@ h1{margin:0;font-size:44px;line-height:1.05;font-weight:800;letter-spacing:-1px}
 h2{margin:6px 0 18px;font-size:20px;font-weight:600}
 ul{list-style:none;padding:0;margin:0 0 28px;font-size:16px;line-height:1.9}
 .btn{display:block;width:100%;background:#16323B;color:#fff;text-decoration:none;font-weight:800;font-size:20px;padding:20px;border-radius:18px;border:3px solid #000;box-shadow:0 6px 0 #000;transition:transform .08s}
+.btn.alt{background:#fff;color:#16323B}
 .btn:active{transform:translateY(4px);box-shadow:0 2px 0 #000}
 .small{margin-top:22px;font-size:14px;line-height:1.5;color:#345660}
 .small a{color:#16323B;font-weight:700}
@@ -36,14 +37,21 @@ footer{margin-top:32px;font-size:12px;color:#4d6f78}
 <li>5 zorluk seviyesi · 5 difficulty levels</li>
 <li>Günlük bulmaca · Daily puzzle</li>
 </ul>
-<a class="btn" id="dl" href="https://apps.apple.com/tr/app/id6816493095">App Store'dan indir<br><span style="font-size:15px;font-weight:600">Download on the App Store</span></a>
-<p class="small">Açılmazsa sağ üstteki <b>•••</b> menüsünden <b>"Tarayıcıda aç"</b>ı seç.<br>If it doesn't open, tap <b>•••</b> → <b>"Open in browser"</b>.<br><a href="https://apps.apple.com/tr/app/id6816493095">apps.apple.com/app/id6816493095</a></p>
+<div id="btns" style="width:100%;display:flex;flex-direction:column;gap:16px">
+<a class="btn" id="ios" href="https://apps.apple.com/tr/app/id6816493095">App Store'dan indir<br><span style="font-size:15px;font-weight:600">Download on the App Store</span></a>
+<a class="btn alt" id="android" href="https://play.google.com/store/apps/details?id=com.dunyakilavuz.sudoku_classic">Google Play'den indir<br><span style="font-size:15px;font-weight:600">Get it on Google Play</span></a>
+</div>
+<p class="small">Açılmazsa sağ üstteki <b>•••</b> menüsünden <b>"Tarayıcıda aç"</b>ı seç.<br>If it doesn't open, tap <b>•••</b> → <b>"Open in browser"</b>.</p>
 <footer>© Sudoku · Classic Mind Game</footer>
 </main>
 <script>
-// iPhone/iPad: App Store uygulamasını doğrudan aç (uygulama içi tarayıcılarda daha güvenilir)
-if (/iPhone|iPad|iPod/.test(navigator.userAgent)) {
-  document.getElementById('dl').href = 'itms-apps://apps.apple.com/app/id6816493095';
+var ua = navigator.userAgent, box = document.getElementById('btns');
+if (/iPhone|iPad|iPod/.test(ua)) {
+  document.getElementById('ios').href = 'itms-apps://apps.apple.com/app/id6816493095';
+} else if (/Android/.test(ua)) {
+  box.insertBefore(document.getElementById('android'), box.firstChild);
+  document.getElementById('android').className = 'btn'; document.getElementById('ios').className = 'btn alt';
+  document.getElementById('android').href = 'market://details?id=com.dunyakilavuz.sudoku_classic';
 }
 </script>
 </body>
